@@ -1,0 +1,70 @@
+<div class="page" *ngIf="bug; else loading">
+  <div class="card">
+    <h2>Bug Details</h2>
+
+    <table class="details-table">
+    
+      <tr>
+        <th>Title</th>
+        <td>{{ bug.title }}</td>
+      </tr>
+
+      <tr>
+        <th>Description</th>
+        <td>{{ bug.description }}</td>
+      </tr>
+
+      <tr>
+        <th>Steps to Reproduce</th>
+        <td>{{ bug.steps }}</td>
+      </tr>
+
+      <tr>
+        <th>Bug Type</th>
+        <td>{{ bug.type }}</td>
+      </tr>
+
+      <tr>
+        <th>Severity</th>
+        <td>{{ bug.severity }}</td>
+      </tr>
+
+      <tr>
+        <th>Status</th>
+        <td>{{ bug.status }}</td>
+      </tr>
+
+      <tr>
+        <th>Time Spent</th>
+        <td>{{ formatTime(bug.timeSpent) }} </td>
+      </tr>
+
+      <tr *ngIf="bug.resolution">
+        <th>Resolution</th>
+        <td>{{ bug.resolution }}</td>
+      </tr>
+
+      <tr>
+        <th>Created At</th>
+        <td>{{ bug.createdAt | date:"short" }}</td>
+      </tr>
+
+      <tr *ngIf="bug.resolvedAt">
+        <th>Resolved At</th>
+        <td>{{ bug.resolvedAt | date:"short" }}</td>
+      </tr>
+
+    </table>
+
+    <button routerLink="/bugs" class="btn">Back to List</button>
+
+  </div>
+</div>
+
+<ng-template #loading>
+  <div class="page">
+    <div class="card">
+      <p>Loading bug details...</p>
+    </div>
+  </div>
+</ng-template>

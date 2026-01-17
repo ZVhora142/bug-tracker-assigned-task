@@ -1,0 +1,92 @@
+/* Full screen center layout */
+.card-container {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #f2f4f7;
+}
+
+/* Card box */
+.card {
+  width: 360px;
+  padding: 25px 30px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0px 4px 15px rgba(0,0,0,0.12);
+  text-align: center;
+}
+
+/* Title */
+.title {
+  font-size: 26px;
+  color: #333;
+  margin-bottom: 20px;
+  font-weight: 600;
+}
+
+/* Form layout */
+.form-box {
+  margin-top: 10px;
+}
+
+/* Input styling */
+.input-group {
+  margin-bottom: 15px;
+  text-align: left;
+}
+
+input {
+  width: 100%;
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid #bbb;
+  font-size: 15px;
+  transition: 0.2s;
+}
+
+input:focus {
+  border-color: #1976d2;
+  outline: none;
+}
+
+/* Error message */
+.error {
+  color: red;
+  font-size: 12px;
+  margin-top: 3px;
+  display: block;
+}
+
+/* Button */
+.btn {
+  width: 100%;
+  padding: 12px;
+  background: #1976d2;
+  border: none;
+  color: white;
+  font-size: 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: 0.2s;
+}
+
+.btn:hover {
+  background: #135ca0;
+}
+
+/* Login link */
+.link {
+  margin-top: 15px;
+  font-size: 14px;
+}
+
+.link a {
+  color: #1976d2;
+  text-decoration: none;
+}
+
+.link a:hover {
+  text-decoration: underline;
+}

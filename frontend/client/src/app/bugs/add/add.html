@@ -1,0 +1,96 @@
+<div class="card-container">
+
+  <div class="card">
+
+    <h2 class="title">Add New Bug</h2>
+
+    <form (ngSubmit)="createBug()" #bugForm="ngForm" class="form-box">
+
+      <div class="input-group">
+        <label>Bug Title</label>
+        <input type="text" name="title" [(ngModel)]="bug.title" required />
+      </div>
+
+      <div class="input-group">
+        <label>Bug Type</label>
+        <select name="type" [(ngModel)]="bug.type" required>
+          <option value="">Select Type</option>
+          <option value="UI">UI</option>
+          <option value="API">API</option>
+          <option value="Database">Database</option>
+          <option value="Backend">Backend</option>
+          <option value="Logic">Logic Error</option>
+          <option value="Security">Security</option>
+        </select>
+      </div>
+
+      <div class="input-group">
+        <label>Description</label>
+        <textarea name="description" [(ngModel)]="bug.description" required></textarea>
+      </div>
+
+      <div class="input-group">
+        <label>Steps to Reproduce</label>
+        <textarea name="steps" [(ngModel)]="bug.steps" required></textarea>
+      </div>
+
+      <div class="input-group">
+  <label>Time Spent</label>
+
+  <div class="time-row">
+                    <input
+                        type="number"
+                        min="1"
+                        name="timeValue"
+                        [(ngModel)]="timeValue"
+                        required
+                        />
+
+                        <select
+                        name="timeUnit"
+                        [(ngModel)]="timeUnit"
+                        required
+                        >
+                        <option value="minutes">Minutes</option>
+                        <option value="hours">Hours</option>
+                    </select>
+                </div>
+
+            <small class="hint" *ngIf="timeUnit === 'minutes' && timeValue !== null && timeValue >= 60">
+                → {{ previewTime() }}
+            </small>
+        </div>
+
+
+      <div class="input-group">
+        <label>Severity</label>
+        <select name="severity" [(ngModel)]="bug.severity">
+          <option value="Low">Low</option>
+          <option value="Medium" selected>Medium</option>
+          <option value="High">High</option>
+          <option value="Critical">Critical</option>
+        </select>
+      </div>
+
+      <div class="input-group">
+        <label>Resolution</label>
+        <textarea name="resolution" [(ngModel)]="bug.resolution"></textarea>
+      </div>
+
+      <div class="input-group">
+        <label>Status</label>
+        <select name="status" [(ngModel)]="bug.status">
+          <option value="Open" selected>Open</option>
+          <option value="In Progress">In Progress</option>
+          <option value="Resolved">Resolved</option>
+          <option value="Closed">Closed</option>
+        </select>
+      </div>
+
+      <button type="submit" class="btn">Create Bug</button>
+
+    </form>
+
+  </div>
+
+</div>

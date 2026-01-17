@@ -1,0 +1,94 @@
+<div class="page">
+  <div class="card">
+    <h2>Bug List</h2>
+
+    <!-- Search Bar + Filter Section -->
+    <div class="tool-bar">
+
+      <input
+        type="text"
+        placeholder="Search bugs by title..."
+        [(ngModel)]="searchText"
+        (input)="filterBugs()"
+        class="search-input"
+      />
+
+      <select [(ngModel)]="filterSeverity" (change)="filterBugs()">
+        <option value="">All Severity</option>
+        <option value="Low">Low</option>
+        <option value="Medium">Medium</option>
+        <option value="High">High</option>
+        <option value="Critical">Critical</option>
+      </select>
+
+      <select [(ngModel)]="filterStatus" (change)="filterBugs()">
+        <option value="">All Status</option>
+        <option value="Open">Open</option>
+        <option value="In Progress">In Progress</option>
+        <option value="Resolved">Resolved</option>
+        <option value="Closed">Closed</option>
+      </select>
+
+      <button class="add-btn" [routerLink]="['/bugs/add']">+ Add New Bug</button>
+    </div>
+
+    <table class="bug-table">
+      <thead>
+        <tr>
+          <th>Title</th>
+          <th>Type</th>
+          <th>Severity</th>
+          <th>Status</th>
+          <th>Time Spent</th>
+          <th>Created</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let bug of filteredBugs">
+          <td>{{ bug.title }}</td>
+          <td>{{ bug.type }}</td>
+
+          <td>
+            <span class="severity" [ngClass]="bug.severity.toLowerCase()">
+              {{ bug.severity }}
+            </span>
+          </td>
+
+          <td>
+            <span class="status" [ngClass]="bug.status.toLowerCase().replace(' ', '-')">
+              {{ bug.status }}
+            </span>
+          </td>
+
+          <td>{{ formatTime(bug.timeSpent) }} </td>
+          <td>{{ bug.createdAt | date:'short' }}</td>
+
+            <td class="actions">
+                <span class="icon view" title="View" (click)="viewBug(bug._id)">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="7"></circle>
+                        <line x1="16" y1="16" x2="22" y2="22"></line>
+                    </svg>
+                </span>
+                <span class="icon edit" title="Edit" (click)="editBug(bug._id)">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ff9800" stroke-width="2">
+                            <path d="M12 20h9"></path>
+                            <path d="M16.5 3.5l4 4L7 21l-4 1 1-4z"></path>
+                    </svg>
+                </span>
+                <span class="icon delete" title="Delete" (click)="deleteBug(bug._id)">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="red" stroke-width="2">
+                            <polyline points="3 6 5 6 21 6"></polyline>
+                            <path d="M19 6l-1 14H6L5 6"></path>
+                            <path d="M10 11v6"></path>
+                            <path d="M14 11v6"></path>
+                    </svg>
+                </span>
+            </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

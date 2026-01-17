@@ -1,0 +1,38 @@
+<div class="dashboard-container">
+
+  <h1 class="dashboard-title">Developer Dashboard</h1>
+
+  <!-- SUMMARY CARDS -->
+  <div class="stats-grid">
+    <div class="stat-card">
+      <h2>{{ bugs.length }}</h2>
+      <p>Total Bugs Logged</p>
+    </div>
+
+    <div class="stat-card">
+      <h2>{{ insight }}</h2>
+      <p class="insight-label">Key Insight</p>
+    </div>
+  </div>
+
+  <!-- CHARTS -->
+  <div class="charts-grid">
+
+    <div class="chart-card">
+      <h3>Bug Types</h3>
+      <canvas id="typeChart"></canvas>
+    </div>
+
+    <div class="chart-card">
+      <h3>Status Overview</h3>
+      <canvas id="statusChart"></canvas>
+    </div>
+
+    <div class="chart-card full-width">
+      <h3>Time Spent per Bug</h3>
+      <canvas id="timeChart"></canvas>
+    </div>
+
+  </div>
+
+</div>

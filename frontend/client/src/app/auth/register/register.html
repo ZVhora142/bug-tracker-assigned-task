@@ -1,0 +1,32 @@
+<div class="card-container">
+
+  <div class="card">
+    <h2 class="title">Create Account</h2>
+
+    <form (ngSubmit)="registerUser()" #regForm="ngForm" class="form-box">
+
+      <div class="input-group">
+        <input type="text" placeholder="Full Name" [(ngModel)]="name" name="name" required />
+        <span class="error" *ngIf="regForm.submitted && !name">Full Name is required</span>
+      </div>
+
+      <div class="input-group">
+        <input type="email" placeholder="Email Address" [(ngModel)]="email" name="email" required />
+        <span class="error" *ngIf="regForm.submitted && !email">Valid Email is required</span>
+      </div>
+
+      <div class="input-group">
+        <input type="password" placeholder="Password" [(ngModel)]="password" name="password" minlength="6" required />
+        <span class="error" *ngIf="regForm.submitted && password.length < 6">Min 6 characters</span>
+      </div>
+
+      <button type="submit" class="btn">Register</button>
+
+    </form>
+
+    <p class="link">
+      Already have an account? <a routerLink="/login">Login</a>
+    </p>
+  </div>
+
+</div>

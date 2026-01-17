@@ -1,0 +1,69 @@
+<nav class="navbar" *ngIf="showNavbar">
+
+  <!-- Guest: clickable -->
+  <a *ngIf="!(isLoggedIn | async)" routerLink="/" class="logo">
+    <svg
+      width="34"
+      height="34"
+      viewBox="0 0 24 24"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      class="logo-svg"
+    >
+      <path
+        d="M7 3h10v4H7V3zM5 9h14v10a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V9z"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linejoin="round"
+      />
+      <path
+        d="M9 13h6M9 16h4"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+      />
+    </svg>
+    <span>BugTracker</span>
+  </a>
+
+  <!-- Logged in: not clickable -->
+  <div *ngIf="(isLoggedIn | async)" class="logo disabled">
+    <svg
+      width="34"
+      height="34"
+      viewBox="0 0 24 24"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      class="logo-svg"
+    >
+      <path
+        d="M7 3h10v4H7V3zM5 9h14v10a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V9z"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linejoin="round"
+      />
+      <path
+        d="M9 13h6M9 16h4"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+      />
+    </svg>
+    <span>BugTracker</span>
+  </div>
+
+  <div class="nav-links">
+    <ng-container *ngIf="!(isLoggedIn | async)">
+      <a routerLink="/login">Login</a>
+      <a routerLink="/register">Register</a>
+    </ng-container>
+
+    <ng-container *ngIf="isLoggedIn | async">
+      <a routerLink="/dashboard">Dashboard</a>
+      <a routerLink="/bugs">Bugs</a>
+      <a href="#" (click)="logout()">Logout</a>
+    </ng-container>
+  </div>
+</nav>
+
+<router-outlet></router-outlet>
